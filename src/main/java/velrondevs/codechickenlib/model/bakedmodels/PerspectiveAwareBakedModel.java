@@ -1,0 +1,55 @@
+package velrondevs.codechickenlib.model.bakedmodels;
+
+import velrondevs.codechickenlib.model.PerspectiveModelState;
+import velrondevs.codechickenlib.model.bakedmodels.ModelProperties.PerspectiveProperties;
+import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableMap;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.core.Direction;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Created by covers1624 on 25/11/2016.
+ */
+@Deprecated // These may go away unless there is sufficient need for generic implementations like these.
+public class PerspectiveAwareBakedModel extends AbstractBakedPropertiesModel {
+
+    private final Map<Direction, List<BakedQuad>> faceQuads;
+    private final List<BakedQuad> generalQuads;
+
+    public PerspectiveAwareBakedModel(Map<Direction, List<BakedQuad>> faceQuads, PerspectiveModelState transforms, ModelProperties properties) {
+        this(faceQuads, ImmutableList.of(), transforms, properties);
+    }
+
+    public PerspectiveAwareBakedModel(List<BakedQuad> generalQuads, PerspectiveModelState transforms, ModelProperties properties) {
+        this(ImmutableMap.of(), generalQuads, transforms, properties);
+    }
+
+    public PerspectiveAwareBakedModel(Map<Direction, List<BakedQuad>> faceQuads, List<BakedQuad> generalQuads, PerspectiveModelState transforms, ModelProperties properties) {
+        this(faceQuads, generalQuads, properties.toBuilder().withTransforms(transforms).build());
+    }
+
+    public PerspectiveAwareBakedModel(Map<Direction, List<BakedQuad>> faceQuads, PerspectiveProperties properties) {
+        this(faceQuads, ImmutableList.of(), properties);
+    }
+
+    public PerspectiveAwareBakedModel(List<BakedQuad> generalQuads, PerspectiveProperties properties) {
+        this(ImmutableMap.of(), generalQuads, properties);
+    }
+
+    public PerspectiveAwareBakedModel(Map<Direction, List<BakedQuad>> faceQuads, List<BakedQuad> generalQuads, PerspectiveProperties properties) {
+        super(properties);
+        this.faceQuads = ImmutableMap.copyOf(faceQuads);
+        this.generalQuads = ImmutableList.copyOf(generalQuads);
+    }
+
+    @Override
+    public List<BakedQuad> getQuads(@Nullable Direction side) {
+        if (side == null) return generalQuads;
+
+        return faceQuads.getOrDefault(side, List.of());
+    }
+}

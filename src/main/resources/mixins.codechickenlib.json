@@ -1,0 +1,12 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "velrondevs.codechickenlib.internal.mixin",
+    "plugin": "velrondevs.codechickenlib.internal.mixin.CCLMixinPlugin",
+    "target": "@env(DEFAULT)",
+    "compatibilityLevel": "JAVA_21",
+    "client": [
+        "dev.GameNarratorMixin",
+        "MinecraftMixin"
+    ]
+}

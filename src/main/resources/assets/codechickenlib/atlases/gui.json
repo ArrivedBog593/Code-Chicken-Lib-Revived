@@ -1,0 +1,15 @@
+{
+  "sources": [
+    {
+      "type": "directory",
+      "source": "gui",
+      "prefix": "gui/"
+    },
+    {
+      "type": "filter",
+      "pattern": {
+        "namespace": "^(?!codechickenlib$).*"
+      }
+    }
+  ]
+}
