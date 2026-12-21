@@ -25,7 +25,7 @@ Maven for developers (JitPack): `https://jitpack.io`
 repositories {
     maven {
         url = "https://jitpack.io"
-        content { includeGroup "com.github.Velron-Devs" }
+        content { includeGroup "com.github.ArrivedBog593" }
     }
 }
 
