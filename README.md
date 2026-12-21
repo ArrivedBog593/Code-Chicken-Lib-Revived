@@ -37,7 +37,7 @@ dependencies {
 Credits
 -------
 - Original mod by [ChickenBones and covers1624](https://github.com/TheCBProject/CodeChickenLib): [CurseForge](https://www.curseforge.com/minecraft/mc-mods/codechicken-lib-1-8)
-- NeoForge 26.1.2 port by velrondevs
+- NeoForge 26.1.2 port by ArrivedBog593
 
 License
 -------
