@@ -30,7 +30,7 @@ repositories {
 }
 
 dependencies {
-    implementation "com.github.Velron-Devs:Code-Chicken-Lib-Revived:1.0.0-neoforge-26.1.2"
+    implementation "com.github.ArrivedBog593:Code-Chicken-Lib-Revived:1.0.0-neoforge-26.1.2"
 }
 ```
 
